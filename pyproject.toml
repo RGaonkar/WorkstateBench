@@ -1,0 +1,13 @@
+[project]
+name = "workspace-tau-lab"
+version = "0.1.0"
+description = "Prime Lab workspace for the workspace-tau-bench benchmark."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "verifiers>=0.1.11",
+    "workspace-tau-bench",
+]
+
+[tool.uv.sources]
+workspace-tau-bench = { path = "environments/workspace_tau_bench", editable = true }

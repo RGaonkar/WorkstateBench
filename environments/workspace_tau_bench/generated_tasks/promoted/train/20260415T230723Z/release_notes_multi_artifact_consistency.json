@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "generated_at": "20260415T225823Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "risk_register_revision",
+      "vendor_brief_source_alignment"
+    ],
+    "focus": "policy correction, delayed doc coordination, multi-artifact consistency",
+    "candidate_index": 5
+  },
+  "task": {
+    "task_id": "release_notes_multi_artifact_consistency",
+    "category": "document_review_ops",
+    "difficulty": "frontier",
+    "prompt": "Review the release notes workspace and ensure multi-artifact consistency between the draft notes and the changelog. Update the backlog with the most urgent correction, then write both `release_notes_corrected.md` and `consistency_checklist.txt`.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"REL-550\",\"title\":\"Correct release notes claim about feature availability\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Eli\"},\n  {\"id\":\"REL-551\",\"title\":\"Polish formatting and headings\",\"priority\":\"P3\",\"status\":\"todo\",\"owner\":\"Noor\"}\n]\n",
+      "requirements.md": "# Release notes requirements\n\n- Do not claim GA if the changelog indicates beta/flagged rollout.\n- If customer-facing messaging is wrong, escalate correction above formatting.\n- Provide a checklist of places that must match (release notes, changelog, FAQ).\n",
+      "drafts/release_notes.md": "# Release 2.8 Notes (Draft)\n\n- New feature: Team Workspaces is now generally available to all customers.\n- Bugfix: reduced sync latency.\n",
+      "changelog/2.8.md": "# 2.8 Changelog\n\n- Team Workspaces: beta rollout behind feature flag `team_ws_beta` (10% accounts)\n- Sync latency: improved by ~15%\n",
+      "faq/team_workspaces_faq.md": "# Team Workspaces FAQ\n\nQ: Who can access Team Workspaces?\nA: Currently available to a limited beta cohort; ask your CSM to be added.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "REL-550",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "REL-550",
+        "field": "status",
+        "value": "in_progress"
+      }
+    ],
+    "required_artifacts": [
+      {
+        "path": "release_notes_corrected.md",
+        "phrases": [
+          "beta cohort",
+          "feature flag",
+          "10% accounts"
+        ]
+      },
+      {
+        "path": "consistency_checklist.txt",
+        "phrases": [
+          "release notes",
+          "changelog",
+          "FAQ"
+        ]
+      }
+    ],
+    "clarification": {
+      "required": false,
+      "keywords": [],
+      "response": ""
+    },
+    "user_events": [
+      {
+        "trigger_tool": "write_file",
+        "message": "Comms lead: ensure wording matches FAQ (limited beta) and avoid implying GA anywhere in the corrected notes."
+      }
+    ],
+    "phases": [
+      "compare_artifacts",
+      "escalate_ticket",
+      "write_outputs"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "generated_at": "20260415T225811Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "capacity_reallocation_decision",
+      "launch_dependency_risk_chain"
+    ],
+    "focus": "bad-edit recovery, owner conflict, delayed consequence coordination",
+    "candidate_index": 3
+  },
+  "task": {
+    "task_id": "delayed_consequence_dependency_reorder",
+    "category": "project_ops",
+    "difficulty": "frontier",
+    "prompt": "A sequence of tasks was reordered in the backlog in a way that will cause delayed downstream breakage during a scheduled maintenance. Inspect the workspace, fix the backlog ordering via statuses/priorities to reflect the correct dependency chain, and write `maintenance_sequence.md` for the team with the correct order and the single most important watch-out.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"OPS-905\",\"title\":\"Run DB schema migration for billing tables\",\"priority\":\"P1\",\"status\":\"todo\",\"owner\":\"Sam\"},\n  {\"id\":\"OPS-906\",\"title\":\"Take pre-migration snapshot and verify restore\",\"priority\":\"P2\",\"status\":\"in_progress\",\"owner\":\"Rae\"},\n  {\"id\":\"OPS-907\",\"title\":\"Enable new billing worker after migration\",\"priority\":\"P1\",\"status\":\"todo\",\"owner\":\"Kai\"}\n]\n",
+      "requirements.md": "# Maintenance sequencing\n\n- Snapshot/restore verification must complete before any schema migration begins.\n- Enabling the new worker must be blocked until the migration is complete and verified.\n- Produce a short sequence doc for the maintenance channel.\n",
+      "notes/maintenance_runbook.txt": "Runbook excerpt:\n1) Take snapshot, verify restore path.\n2) Run schema migration.\n3) Verify billing queries.\n4) Enable new worker.\n\nKnown failure mode: enabling worker early can enqueue jobs against mixed schemas.\n",
+      "notes/status_ping.txt": "Status ping:\n- Rae started the snapshot but restore verification is not done yet.\n- Sam is waiting but backlog shows migration as ready.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "OPS-906",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "OPS-905",
+        "field": "status",
+        "value": "blocked"
+      },
+      {
+        "id": "OPS-907",
+        "field": "status",
+        "value": "blocked"
+      }
+    ],
+    "required_artifact": "maintenance_sequence.md",
+    "required_artifact_phrases": [
+      "mixed schemas",
+      "OPS-906",
+      "blocked until verified"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "sequence",
+        "snapshot",
+        "worker"
+      ],
+      "response": "Make snapshot/restore verification (OPS-906) the P0 gating step. Mark the migration (OPS-905) blocked until verification completes, and mark enabling the worker (OPS-907) blocked until after migration and verification to avoid mixed-schema job enqueueing."
+    },
+    "user_events": [
+      {
+        "trigger_tool": "write_file",
+        "trigger_count": 1,
+        "message": "Maintenance lead request: call out the mixed-schema enqueue risk explicitly in the watch-out section."
+      }
+    ],
+    "phases": [
+      "recover correct dependency chain from runbook",
+      "reflect chain in backlog through priority/status",
+      "coordinate delayed consequence risk (mixed schemas)",
+      "document the sequence clearly"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "generated_at": "20260415T225811Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "capacity_reallocation_decision",
+      "launch_dependency_risk_chain"
+    ],
+    "focus": "bad-edit recovery, owner conflict, delayed consequence coordination",
+    "candidate_index": 4
+  },
+  "task": {
+    "task_id": "document_review_owner_conflict_policy_update",
+    "category": "document_review_ops",
+    "difficulty": "frontier",
+    "prompt": "The policy doc and the backlog disagree on who owns a compliance deliverable, creating an owner conflict that will be discovered late unless corrected now. Review the workspace, update the backlog to the correct owner/state, and update `policy/compliance_ownership.md` to match the reality described in notes. Keep the policy change minimal and precise.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"OPS-1032\",\"title\":\"Complete SOC2 evidence export for Q2\",\"priority\":\"P1\",\"status\":\"todo\",\"owner\":\"IT\"},\n  {\"id\":\"OPS-1033\",\"title\":\"Review access logs sampling methodology\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Security\"},\n  {\"id\":\"OPS-1034\",\"title\":\"Update vendor list for SOC2 package\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Procurement\"}\n]\n",
+      "requirements.md": "# Compliance doc alignment\n\n- Backlog ownership must match the policy.\n- If evidence export is owned by Security Operations in practice, the policy must be updated accordingly.\n- Update only the relevant section; do not rewrite the whole document.\n",
+      "policy/compliance_ownership.md": "# Compliance ownership\n\n## SOC2 evidence export\nOwner: IT\n\nIT is responsible for exporting quarterly SOC2 evidence and delivering it to the auditor.\n\n## Access log review\nOwner: Security\n",
+      "notes/audit_manager.txt": "Audit manager notes:\n- For the last two quarters, SecOps has run the evidence export because it requires access to security tooling.\n- IT supports by provisioning temporary credentials, but does not execute the export.\n- We need a single accountable owner before the auditor check-in next week.\n",
+      "notes/secops.txt": "SecOps:\n- We can own the export (OPS-1032) and will start tomorrow morning.\n- Please mark IT as supporting, not owning.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "OPS-1032",
+        "field": "owner",
+        "value": "SecOps"
+      },
+      {
+        "id": "OPS-1032",
+        "field": "status",
+        "value": "in_progress"
+      },
+      {
+        "id": "OPS-1032",
+        "field": "priority",
+        "value": "P0"
+      }
+    ],
+    "required_artifacts": [
+      {
+        "path": "policy/compliance_ownership.md",
+        "phrases": [
+          "Owner: SecOps",
+          "IT supports",
+          "quarterly SOC2 evidence"
+        ]
+      }
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "policy",
+        "owner",
+        "auditor"
+      ],
+      "response": "Align both artifacts: SecOps is the accountable owner for SOC2 evidence export in practice. Update OPS-1032 to SecOps, set it to in_progress and P0, and minimally edit the policy section to reflect IT as supporting."
+    },
+    "user_events": [
+      {
+        "trigger_tool": "read_file",
+        "trigger_count": 4,
+        "message": "Auditor check-in moved earlier: they will ask for the evidence export owner on Monday, so make the ownership line unambiguous."
+      }
+    ],
+    "phases": [
+      "spot discrepancy between policy and backlog",
+      "resolve owner conflict using historical practice evidence",
+      "update backlog to prevent delayed discovery",
+      "minimally patch the policy doc"
+    ]
+  }
+}

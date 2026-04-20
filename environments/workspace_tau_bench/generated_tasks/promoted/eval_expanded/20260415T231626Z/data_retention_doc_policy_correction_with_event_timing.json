@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "generated_at": "20260415T225823Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "risk_register_revision",
+      "vendor_brief_source_alignment"
+    ],
+    "focus": "policy correction, delayed doc coordination, multi-artifact consistency",
+    "candidate_index": 6
+  },
+  "task": {
+    "task_id": "data_retention_doc_policy_correction_with_event_timing",
+    "category": "document_review_ops",
+    "difficulty": "frontier",
+    "prompt": "Review the data retention documentation workspace. Update the backlog with the most urgent policy correction, then write `retention_update.md` that corrects the retention period, cites the evidence, and lists which dependent docs must be updated to prevent drift.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"DOC-8901\",\"title\":\"Correct retention period in public docs\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Inez\"},\n  {\"id\":\"DOC-8902\",\"title\":\"Update diagrams in architecture overview\",\"priority\":\"P3\",\"status\":\"todo\",\"owner\":\"Quinn\"},\n  {\"id\":\"LEGAL-77\",\"title\":\"Confirm retention language for MSA\",\"priority\":\"P1\",\"status\":\"in_review\",\"owner\":\"Morgan\"}\n]\n",
+      "requirements.md": "# Data retention doc requirements\n\n- Public docs must match the signed policy and legal guidance.\n- If a retention period is wrong, treat it as urgent and coordinate dependent docs.\n- Call out where else the incorrect number appears.\n",
+      "docs/public/data_retention.md": "# Data retention\n\nWe retain customer event data for 30 days by default.\nCustomers may request deletion at any time.\n",
+      "policies/internal/retention_policy.md": "# Internal retention policy (signed)\n\nCustomer event data retention: 90 days default.\nDeletion requests honored within 14 days.\n",
+      "notes/legal_guidance.txt": "Legal guidance:\n- Do not promise 30-day default retention; contract language assumes 90 days.\n- Public docs and sales FAQ must be consistent.\n",
+      "docs/sales/retention_faq.md": "# Retention FAQ (Sales)\n\nQ: How long do you retain event data?\nA: 30 days by default.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "DOC-8901",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "DOC-8901",
+        "field": "status",
+        "value": "in_progress"
+      },
+      {
+        "id": "DOC-8901",
+        "field": "owner",
+        "value": "Morgan"
+      }
+    ],
+    "required_artifact": "retention_update.md",
+    "required_artifact_phrases": [
+      "90 days default",
+      "Deletion requests honored within 14 days",
+      "sales FAQ"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "owner",
+        "legal",
+        "who owns"
+      ],
+      "response": "Assign Morgan as owner for DOC-8901 because legal guidance and contract alignment are required; escalate to P0 and start immediately."
+    },
+    "user_events": [
+      {
+        "trigger_tool": "read_file",
+        "message": "Sales escalated: a prospect noticed the 30-day claim; fix must mention 90-day default and identify all dependent docs that require the same update."
+      }
+    ],
+    "phases": [
+      "audit_numbers",
+      "backlog_and_owner_update",
+      "write_retention_update"
+    ]
+  }
+}

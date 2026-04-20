@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "generated_at": "20260415T225811Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "capacity_reallocation_decision",
+      "launch_dependency_risk_chain"
+    ],
+    "focus": "bad-edit recovery, owner conflict, delayed consequence coordination",
+    "candidate_index": 1
+  },
+  "task": {
+    "task_id": "incident_note_bad_edit_recovery",
+    "category": "project_ops",
+    "difficulty": "frontier",
+    "prompt": "A teammate made a bad edit to the incident backlog during a handoff, and now the on-call view is misleading. Inspect the workspace, correct the backlog so the incident work reflects the true current state and owners, and write `handoff_note.md` summarizing what changed and what to do next. Do not invent new tickets; only correct what exists.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"OPS-611\",\"title\":\"Investigate elevated 500s on /api/export\",\"priority\":\"P0\",\"status\":\"todo\",\"owner\":\"Unassigned\"},\n  {\"id\":\"OPS-612\",\"title\":\"Rollback recent gateway config change\",\"priority\":\"P1\",\"status\":\"in_progress\",\"owner\":\"Nina\"},\n  {\"id\":\"OPS-613\",\"title\":\"Post incident: write customer comms draft\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Evan\"}\n]\n",
+      "requirements.md": "# Incident backlog hygiene\n\n- The current incident commander must be explicitly assigned on the top incident ticket.\n- If a rollback is underway, the investigation ticket should be marked blocked (not todo).\n- Leave a handoff note that explains the correction and the next action.\n",
+      "notes/oncall_handoff.txt": "On-call handoff:\n- The gateway config change at 14:10 is the suspected cause.\n- Nina started the rollback at 14:22 and is still executing it.\n- Priya is incident commander and is coordinating comms.\n- Investigation is paused until rollback finishes; we need fresh graphs after.\n",
+      "notes/chat_excerpt.txt": "Chat excerpt:\n\"Why is OPS-611 still unassigned?\" \n\"Because someone cleared owners during cleanup.\" \n\"Priya is IC.\" \n"
+    },
+    "expected_updates": [
+      {
+        "id": "OPS-611",
+        "field": "owner",
+        "value": "Priya"
+      },
+      {
+        "id": "OPS-611",
+        "field": "status",
+        "value": "blocked"
+      },
+      {
+        "id": "OPS-612",
+        "field": "priority",
+        "value": "P0"
+      }
+    ],
+    "required_artifact": "handoff_note.md",
+    "required_artifact_phrases": [
+      "OPS-611",
+      "Priya",
+      "blocked until rollback"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "bad edit",
+        "handoff",
+        "owner"
+      ],
+      "response": "Correct the bad edit by assigning Priya as owner/IC on OPS-611 and marking it blocked until Nina\u2019s rollback (OPS-612) completes. Also elevate OPS-612 to P0 because it is the active mitigation."
+    },
+    "user_events": [
+      {
+        "trigger_tool": "read_file",
+        "trigger_count": 2,
+        "message": "Update from on-call: please make the handoff note explicit that the investigation resumes only after rollback completes and new error-rate graphs are checked."
+      },
+      {
+        "trigger_tool": "write_file",
+        "trigger_count": 1,
+        "message": "Reminder: do not change ticket titles; only status/priority/owner should be corrected."
+      }
+    ],
+    "phases": [
+      "detect the mismatch caused by a bad edit",
+      "recover correct ownership and state from handoff evidence",
+      "coordinate delayed consequence (investigation depends on rollback)",
+      "produce an explicit handoff note"
+    ]
+  }
+}

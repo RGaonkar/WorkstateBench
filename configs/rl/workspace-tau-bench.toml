@@ -1,0 +1,25 @@
+model = "Qwen/Qwen3-4B-Instruct-2507"
+max_steps = 50
+batch_size = 64
+rollouts_per_example = 4
+
+[sampling]
+max_tokens = 768
+
+[[env]]
+# Replace this with your pushed Hub environment ID before launch.
+# Example: `radhika-gaonkar/workspace-tau-bench`
+id = "radhika-gaonkar/workspace-tau-bench"
+args = { split = "train", max_turns = 20 }
+
+# Optional online evaluation during training.
+# [eval]
+# interval = 100
+# num_examples = 24
+# rollouts_per_example = 1
+# eval_base_model = true
+#
+# [[eval.env]]
+# Use the same pushed Hub ID here for hosted RL.
+# id = "radhika-gaonkar/workspace-tau-bench"
+# args = { split = "eval", max_turns = 20 }

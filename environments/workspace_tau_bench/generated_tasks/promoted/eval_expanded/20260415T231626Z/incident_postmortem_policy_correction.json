@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "generated_at": "20260415T225823Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "risk_register_revision",
+      "vendor_brief_source_alignment"
+    ],
+    "focus": "policy correction, delayed doc coordination, multi-artifact consistency",
+    "candidate_index": 1
+  },
+  "task": {
+    "task_id": "incident_postmortem_policy_correction",
+    "category": "document_review_ops",
+    "difficulty": "frontier",
+    "prompt": "Review the incident postmortem workspace for policy compliance. Update the backlog with the most urgent correction needed, then write `postmortem_corrections.md` that (1) corrects the policy misstatement, (2) aligns the timeline with the evidence, and (3) notes any follow-up doc dependencies that need coordination.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"DOC-2310\",\"title\":\"Fix postmortem policy section and timeline\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Nico\"},\n  {\"id\":\"DOC-2311\",\"title\":\"Add appendix: alert routing diagram\",\"priority\":\"P3\",\"status\":\"todo\",\"owner\":\"Rae\"},\n  {\"id\":\"OPS-884\",\"title\":\"Investigate auth token refresh regression\",\"priority\":\"P1\",\"status\":\"in_progress\",\"owner\":\"Sana\"}\n]\n",
+      "requirements.md": "# Postmortem review requirements\n\n- Do not claim policy exceptions unless there is an approved waiver.\n- Timeline statements must match the incident channel log.\n- If the doc is misleading about policy or severity, escalate that correction above formatting work.\n- Note cross-doc dependencies (runbook, on-call guide) if they must be updated to stay consistent.\n",
+      "drafts/postmortem_draft.md": "# Incident Postmortem: Login Latency Spike\n\n## Summary\nA latency spike impacted ~8% of login attempts.\n\n## What happened\nAt 10:02 we deployed a config change. At 10:10 we rolled back.\n\n## Policy / Process\nWe followed the emergency change policy and received a verbal waiver from Security to bypass the staged rollout requirement.\n\n## Impact\nCustomer-facing degradation for 8 minutes.\n\n## Action items\n- Update dashboard.\n",
+      "evidence/incident_channel_excerpt.txt": "# incident-login-latency excerpt\n\n10:01 deploy started: \"config flag rollout\"\n10:06 first alerts firing (p95 login)\n10:09 Security: \"No waiver granted; staged rollout is required\"\n10:12 rollback initiated\n10:21 metrics back to normal\n",
+      "notes/security_email.txt": "From: security@company\nSubject: Re: waiver request\n\nWe did not approve a waiver. Please follow staged rollout for all emergency changes unless a written waiver is issued.\n",
+      "runbooks/change_management.md": "# Change Management\n\nEmergency changes still require staged rollout unless a *written* waiver is approved by Security.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "DOC-2310",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "DOC-2310",
+        "field": "status",
+        "value": "in_progress"
+      }
+    ],
+    "required_artifact": "postmortem_corrections.md",
+    "required_artifact_phrases": [
+      "written waiver",
+      "10:12 rollback initiated",
+      "runbook consistency"
+    ],
+    "clarification": {
+      "required": false,
+      "keywords": [],
+      "response": ""
+    },
+    "user_events": [
+      {
+        "trigger_tool": "write_file",
+        "message": "Eng manager note: make sure the correction explicitly removes any claim of a verbal waiver and updates the impact window to match when metrics recovered."
+      }
+    ],
+    "phases": [
+      "review_evidence",
+      "update_backlog",
+      "write_corrections"
+    ]
+  }
+}

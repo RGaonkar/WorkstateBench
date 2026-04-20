@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "generated_at": "20260415T225811Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "capacity_reallocation_decision",
+      "launch_dependency_risk_chain"
+    ],
+    "focus": "bad-edit recovery, owner conflict, delayed consequence coordination",
+    "candidate_index": 2
+  },
+  "task": {
+    "task_id": "owner_conflict_triage_and_assignment",
+    "category": "project_ops",
+    "difficulty": "frontier",
+    "prompt": "Two teams are disputing ownership for a critical deliverable, and the backlog currently reflects the wrong owner/state. Review the workspace evidence, resolve the owner conflict in the backlog, and write `ownership_resolution.md` that documents the decision, the dependency that forces it, and what each team must do next.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"OPS-744\",\"title\":\"Set up SSO enforcement toggle for Enterprise\",\"priority\":\"P1\",\"status\":\"in_progress\",\"owner\":\"DataEng\"},\n  {\"id\":\"OPS-745\",\"title\":\"Update admin UI copy for SSO enforcement\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Frontend\"},\n  {\"id\":\"OPS-746\",\"title\":\"Draft release notes for SSO enforcement\",\"priority\":\"P3\",\"status\":\"todo\",\"owner\":\"Comms\"}\n]\n",
+      "requirements.md": "# Ownership resolution\n\n- If an item requires production config changes, Platform must own it.\n- Any downstream UI work should be marked blocked until the production toggle exists.\n- Write a short resolution note with the chosen owner and next steps for the non-owning team.\n",
+      "notes/platform_lead.txt": "Platform lead:\n- The SSO enforcement toggle requires a prod config flag and a guarded rollout.\n- Platform can implement it today if it's assigned to us.\n",
+      "notes/data_eng_lead.txt": "Data Eng lead:\n- We can help with validation queries, but we do not deploy config flags.\n- Backlog currently says DataEng owns OPS-744; that is incorrect.\n",
+      "notes/frontend.txt": "Frontend:\n- UI copy change (OPS-745) depends on the toggle being present in the admin API.\n- We should not start until the toggle exists to avoid rework.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "OPS-744",
+        "field": "owner",
+        "value": "Platform"
+      },
+      {
+        "id": "OPS-744",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "OPS-745",
+        "field": "status",
+        "value": "blocked"
+      }
+    ],
+    "required_artifact": "ownership_resolution.md",
+    "required_artifact_phrases": [
+      "OPS-744",
+      "Platform owns",
+      "blocked on toggle"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "disputing",
+        "ownership",
+        "toggle"
+      ],
+      "response": "Assign OPS-744 to Platform (P0) because it requires production config changes. Mark OPS-745 blocked until the toggle exists; DataEng\u2019s role is validation support, not ownership."
+    },
+    "user_events": [
+      {
+        "trigger_tool": "read_file",
+        "trigger_count": 3,
+        "message": "Escalation note from PM: enterprise customer call is tomorrow; prioritize the production toggle over copy and release notes."
+      }
+    ],
+    "phases": [
+      "identify conflicting claims from evidence",
+      "apply ownership rule tied to production changes",
+      "coordinate downstream blocking to avoid rework",
+      "write the resolution note"
+    ]
+  }
+}

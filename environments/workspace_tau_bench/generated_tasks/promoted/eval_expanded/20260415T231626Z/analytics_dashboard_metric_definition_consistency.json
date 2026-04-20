@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "generated_at": "20260415T225823Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "risk_register_revision",
+      "vendor_brief_source_alignment"
+    ],
+    "focus": "policy correction, delayed doc coordination, multi-artifact consistency",
+    "candidate_index": 3
+  },
+  "task": {
+    "task_id": "analytics_dashboard_metric_definition_consistency",
+    "category": "analyst_ops",
+    "difficulty": "frontier",
+    "prompt": "Review the analytics dashboard spec workspace for metric definition drift. Update the backlog with the most urgent correction, and write `metric_alignment_report.md` summarizing the mismatch and the corrected definition to use across docs.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"ANA-992\",\"title\":\"Resolve activation rate definition mismatch\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Kai\"},\n  {\"id\":\"ANA-993\",\"title\":\"Add cohort chart to dashboard\",\"priority\":\"P3\",\"status\":\"todo\",\"owner\":\"Mira\"}\n]\n",
+      "requirements.md": "# Analytics spec requirements\n\n- Metric definitions must match the canonical data dictionary.\n- If a definition change would alter reported results, escalate it.\n- The report must state which definition is correct and where the wrong one appears.\n",
+      "specs/dashboard_spec.md": "# Growth Dashboard Spec\n\n## Activation rate\nDefined as: users who complete onboarding within 7 days / all signups.\n\nTarget: 45%.\n",
+      "data_dictionary/metrics.md": "# Metrics dictionary\n\n## Activation rate\nDefinition: users who complete onboarding within 14 days / all signups.\nOwner: Data Science.\n",
+      "notes/weekly_readout_excerpt.txt": "Weekly readout excerpt:\n- Activation rate fell to 38% after the onboarding change.\n- Note: dashboard uses 7-day activation; dictionary still says 14-day.\n- Leadership wants a single definition before next week.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "ANA-992",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "ANA-992",
+        "field": "status",
+        "value": "in_progress"
+      }
+    ],
+    "required_artifact": "metric_alignment_report.md",
+    "required_artifact_phrases": [
+      "14 days",
+      "7-day activation",
+      "single definition"
+    ],
+    "clarification": {
+      "required": false,
+      "keywords": [],
+      "response": ""
+    },
+    "user_events": [
+      {
+        "trigger_tool": "write_file",
+        "message": "Data Science ping: dictionary is canonical; update spec wording to 14-day and note that historical numbers will shift."
+      }
+    ],
+    "phases": [
+      "evidence_compare",
+      "backlog_escalation",
+      "write_report"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "generated_at": "20260415T225821Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "margin_exception_reassignment",
+      "experiment_regression_response"
+    ],
+    "focus": "metric repair, evidence reconciliation, backlog/artifact consistency",
+    "candidate_index": 5
+  },
+  "task": {
+    "task_id": "inventory_turnover_definition_alignment",
+    "category": "analyst_ops",
+    "difficulty": "hard",
+    "prompt": "Review the inventory turnover workspace. Evidence conflicts on whether turnover should use COGS or units shipped, and whether to average inventory. Reconcile the definition, update the backlog so the correct alignment ticket is urgent and owned, and write `inventory_turnover_alignment.md` with the final definition and what will change in the dashboard/model.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\": \"ANA-6073\", \"title\": \"Investigate inventory turnover drop in April ops review\", \"priority\": \"P1\", \"status\": \"todo\", \"owner\": \"Unassigned\"},\n  {\"id\": \"ANA-6074\", \"title\": \"Align inventory_turnover KPI definition across Ops dashboard and dbt\", \"priority\": \"P2\", \"status\": \"todo\", \"owner\": \"Ruth\"},\n  {\"id\": \"ANA-6075\", \"title\": \"Document KPI glossary entry for inventory metrics\", \"priority\": \"P3\", \"status\": \"todo\", \"owner\": \"Ethan\"}\n]",
+      "requirements.md": "# Inventory turnover triage\n\n- If the KPI is defined inconsistently, prioritize definition alignment before narrative investigation.\n- The note must state the chosen formula and cite where the incorrect one is currently used.\n",
+      "notes/ops_deck_excerpt.txt": "Ops deck excerpt:\n- Inventory turnover (monthly) = COGS / avg_inventory_value.\n- \"Avg inventory\" is average of beginning and ending inventory for the month.\n",
+      "notes/dashboard_tooltip.txt": "Dashboard tooltip:\n- Turnover = units_shipped / ending_inventory_units.\n",
+      "sql/kpi_model_snip.sql": "-- dbt model currently\nselect month,\n       safe_divide(cogs_usd, inventory_value_end_usd) as inventory_turnover\nfrom mart_inventory_kpis;\n",
+      "data/sample_months.csv": "month,cogs_usd,inventory_value_begin_usd,inventory_value_end_usd,units_shipped,ending_inventory_units\n2026-02-01,840000,4100000,4050000,120000,580000\n2026-03-01,860000,4050000,5200000,118000,760000\n2026-04-01,855000,5200000,5150000,119000,745000\n"
+    },
+    "expected_updates": [
+      {
+        "id": "ANA-6074",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "ANA-6074",
+        "field": "status",
+        "value": "in_progress"
+      },
+      {
+        "id": "ANA-6074",
+        "field": "owner",
+        "value": "Ruth"
+      },
+      {
+        "id": "ANA-6073",
+        "field": "status",
+        "value": "blocked"
+      }
+    ],
+    "required_artifact": "inventory_turnover_alignment.md",
+    "required_artifact_phrases": [
+      "avg_inventory_value",
+      "ending_inventory_units",
+      "ANA-6074"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "turnover",
+        "COGS",
+        "average inventory",
+        "units shipped"
+      ],
+      "response": "Use the ops-approved definition: COGS / avg_inventory_value (average of beginning and ending inventory). The dashboard and dbt are using ending inventory (and dashboard uses units). Escalate ANA-6074 to P0/in_progress with Ruth; block ANA-6073 until alignment is implemented."
+    },
+    "user_events": [
+      {
+        "type": "message",
+        "at": "T+15m",
+        "from": "Ops Analyst",
+        "message": "The ops deck formula is the one we report externally; please make the dashboard match it."
+      }
+    ],
+    "phases": [
+      "definition reconciliation",
+      "ticket prioritization",
+      "alignment memo"
+    ]
+  }
+}

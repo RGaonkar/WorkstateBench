@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "generated_at": "20260415T225823Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "risk_register_revision",
+      "vendor_brief_source_alignment"
+    ],
+    "focus": "policy correction, delayed doc coordination, multi-artifact consistency",
+    "candidate_index": 2
+  },
+  "task": {
+    "task_id": "pricing_memo_delayed_doc_coordination",
+    "category": "project_ops",
+    "difficulty": "frontier",
+    "prompt": "Review the pricing memo workspace. Identify the most urgent coordination issue caused by delayed documentation updates, update the backlog accordingly, and produce two artifacts: (1) `pricing_memo_fix.md` with a corrected recommendation and (2) `coordination_plan.txt` listing which other docs/owners must be synced before the exec review.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"PROJ-4102\",\"title\":\"Align pricing memo with current discount policy\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Lena\"},\n  {\"id\":\"PROJ-4103\",\"title\":\"Update sales enablement one-pager\",\"priority\":\"P3\",\"status\":\"todo\",\"owner\":\"Omar\"},\n  {\"id\":\"DOC-778\",\"title\":\"Refresh discount policy page\",\"priority\":\"P1\",\"status\":\"blocked\",\"owner\":\"Priya\"}\n]\n",
+      "requirements.md": "# Pricing memo requirements\n\n- Recommendations must not contradict the current discount policy.\n- If policy docs are stale or blocked, call out coordination explicitly.\n- The most urgent backlog update should address policy alignment risk before presentation prep.\n",
+      "memos/pricing_memo_draft.md": "# Q3 Pricing Memo (Draft)\n\nRecommendation: offer a standard 25% discount for annual prepay to accelerate enterprise adoption.\n\nRationale: competitors offer 20-30% and we need to close the gap.\n\nNotes: policy page still says 10% but that page is old.\n",
+      "policies/discount_policy.md": "# Discount Policy\n\nStandard annual prepay discount: 10%.\nAny discount >15% requires VP Sales approval and a documented exception.\n",
+      "evidence/sales_ops_note.txt": "Sales Ops note (yesterday):\n- VP Sales will not approve blanket 25% discounts.\n- We can consider targeted 15% for qualified expansions.\n- Enablement materials must match policy wording to avoid deal desk churn.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "PROJ-4102",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "PROJ-4102",
+        "field": "status",
+        "value": "in_progress"
+      },
+      {
+        "id": "PROJ-4102",
+        "field": "owner",
+        "value": "Priya"
+      }
+    ],
+    "required_artifacts": [
+      {
+        "path": "pricing_memo_fix.md",
+        "phrases": [
+          "15%",
+          "VP Sales approval",
+          "blanket 25%"
+        ]
+      },
+      {
+        "path": "coordination_plan.txt",
+        "phrases": [
+          "DOC-778",
+          "Sales Ops",
+          "enablement one-pager"
+        ]
+      }
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "owner",
+        "who",
+        "assign"
+      ],
+      "response": "Assign Priya as owner for PROJ-4102 because it depends on the discount policy page and requires policy alignment coordination."
+    },
+    "user_events": [
+      {
+        "trigger_tool": "read_file",
+        "message": "Upcoming exec review moved up: memo must be policy-compliant today; call out any blocked docs and propose an interim wording that matches the 10% standard + exception process."
+      }
+    ],
+    "phases": [
+      "diagnose_misalignment",
+      "backlog_update",
+      "multi_artifact_write"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "generated_at": "20260415T225821Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "margin_exception_reassignment",
+      "experiment_regression_response"
+    ],
+    "focus": "metric repair, evidence reconciliation, backlog/artifact consistency",
+    "candidate_index": 2
+  },
+  "task": {
+    "task_id": "activation_funnel_evidence_reconciliation",
+    "category": "analyst_ops",
+    "difficulty": "hard",
+    "prompt": "Review the activation funnel workspace. Evidence is inconsistent across a chart screenshot description, a SQL snippet, and a CSV export. Reconcile what the activation metric should be, update the backlog to reflect the correct urgent action and owner, and write `activation_funnel_decision.md` with the decision, evidence, and next steps.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\": \"ANA-3150\", \"title\": \"Explain 7-day activation drop in March cohort\", \"priority\": \"P1\", \"status\": \"todo\", \"owner\": \"Unassigned\"},\n  {\"id\": \"ANA-3151\", \"title\": \"Correct activation_7d event filter in dbt model\", \"priority\": \"P2\", \"status\": \"todo\", \"owner\": \"Lena\"},\n  {\"id\": \"ANA-3152\", \"title\": \"Update onboarding email timing experiment readout\", \"priority\": \"P3\", \"status\": \"todo\", \"owner\": \"Samir\"}\n]",
+      "requirements.md": "# Activation funnel triage\n\n- If the drop is caused by a broken definition or filter, fix the metric first.\n- Choose one owner and one immediate corrective action.\n- The note must cite at least two concrete pieces of evidence from the workspace.\n",
+      "notes/growth_summary.txt": "Growth summary:\n- Activation_7d down from ~29% to ~17% for users who signed up after 2026-03-15.\n- Screenshot caption: \"Activation = created first project AND invited teammate within 7 days\".\n",
+      "sql/activation_model_snippet.sql": "-- dbt model snippet\n-- activation_7d = users who created_first_project within 7 days of signup\nwhere event_name = 'project_created'\n  and event_ts <= signup_ts + interval '7 day'\n",
+      "data/activation_export.csv": "signup_week,activation_7d_project_created,activation_7d_project_and_invite\n2026-03-03,0.281,0.264\n2026-03-10,0.292,0.271\n2026-03-17,0.289,0.168\n2026-03-24,0.301,0.172\n",
+      "notes/product_ops.txt": "Product Ops:\n- We recently renamed the invite event from 'teammate_invited' to 'member_invited' on 2026-03-16.\n- No change to project creation tracking.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "ANA-3151",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "ANA-3151",
+        "field": "status",
+        "value": "in_progress"
+      },
+      {
+        "id": "ANA-3151",
+        "field": "owner",
+        "value": "Lena"
+      },
+      {
+        "id": "ANA-3150",
+        "field": "status",
+        "value": "blocked"
+      }
+    ],
+    "required_artifact": "activation_funnel_decision.md",
+    "required_artifact_phrases": [
+      "member_invited",
+      "screenshot caption",
+      "ANA-3151"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "activation",
+        "invite",
+        "event rename",
+        "definition"
+      ],
+      "response": "The intended activation metric includes invite within 7 days (project + invite). The drop is due to the invite event rename; prioritize fixing the dbt filter/model (ANA-3151) and block the explanatory investigation (ANA-3150) until the metric is repaired. Lena owns it."
+    },
+    "user_events": [
+      {
+        "type": "message",
+        "at": "T+5m",
+        "from": "Growth Lead",
+        "message": "We need a clear call: is this a real activation drop or tracking/definition? Please document evidence either way."
+      }
+    ],
+    "phases": [
+      "reconcile metric definition",
+      "prioritize corrective ticket",
+      "write decision memo"
+    ]
+  }
+}

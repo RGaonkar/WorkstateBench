@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "generated_at": "20260415T225821Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "margin_exception_reassignment",
+      "experiment_regression_response"
+    ],
+    "focus": "metric repair, evidence reconciliation, backlog/artifact consistency",
+    "candidate_index": 3
+  },
+  "task": {
+    "task_id": "revenue_recognition_kpi_backlog_consistency",
+    "category": "analyst_ops",
+    "difficulty": "hard",
+    "prompt": "Review the revenue recognition KPI workspace. There is conflicting evidence about whether the KPI should use invoice_date or service_period_date. Update the backlog to reflect the most urgent corrective action with correct owner and statuses, and write `revrec_kpi_note.md` capturing the reconciled definition and what will be changed.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\": \"ANA-4027\", \"title\": \"Investigate MoM recognized revenue jump on finance KPI page\", \"priority\": \"P1\", \"status\": \"todo\", \"owner\": \"Unassigned\"},\n  {\"id\": \"ANA-4028\", \"title\": \"Align recognized_revenue KPI to service period accrual logic\", \"priority\": \"P2\", \"status\": \"todo\", \"owner\": \"Diego\"},\n  {\"id\": \"ANA-4029\", \"title\": \"Rebuild finance KPI cache for Q1\", \"priority\": \"P3\", \"status\": \"todo\", \"owner\": \"Hana\"}\n]",
+      "requirements.md": "# RevRec KPI triage\n\n- If a KPI definition is inconsistent with finance policy, escalate the definition alignment ticket.\n- Block downstream cache rebuilds until the definition is confirmed.\n- The note must include: the reconciled definition, why the jump happened, and who owns the fix.\n",
+      "notes/finance_policy_excerpt.txt": "Finance policy excerpt:\n- Recognized revenue is allocated over the service period.\n- Reporting uses service_period_start/service_period_end, not invoice issue date.\n",
+      "notes/bi_dashboard_field.txt": "BI dashboard field recognized_revenue:\n- Definition (tooltip): \"Sum of invoices issued in period\".\n- Last edited: 2026-04-02 by unknown.\n",
+      "sql/dashboard_query_snip.sql": "-- query powering KPI tile\nselect date_trunc('month', invoice_date) as month,\n       sum(amount_usd) as recognized_revenue\nfrom fct_invoices\ngroup by 1;\n",
+      "data/monthly_compare.csv": "month,by_invoice_date,by_service_period\n2026-01-01,120000,118500\n2026-02-01,121500,119200\n2026-03-01,198000,120100\n",
+      "notes/finops_message.txt": "FinOps message:\n- March looks inflated vs accrual view.\n- Please fix the KPI definition first; cache rebuild can wait.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "ANA-4028",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "ANA-4028",
+        "field": "status",
+        "value": "in_progress"
+      },
+      {
+        "id": "ANA-4028",
+        "field": "owner",
+        "value": "Diego"
+      },
+      {
+        "id": "ANA-4029",
+        "field": "status",
+        "value": "blocked"
+      },
+      {
+        "id": "ANA-4027",
+        "field": "status",
+        "value": "blocked"
+      }
+    ],
+    "required_artifact": "revrec_kpi_note.md",
+    "required_artifact_phrases": [
+      "service_period",
+      "invoice_date",
+      "ANA-4028"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "recognized revenue",
+        "policy",
+        "invoice",
+        "service period"
+      ],
+      "response": "Finance policy requires service-period accrual. The dashboard is incorrectly using invoice_date, causing the March jump. Escalate ANA-4028 to P0/in_progress with Diego owning it; block ANA-4027 and ANA-4029 until definition alignment is done."
+    },
+    "user_events": [
+      {
+        "type": "message",
+        "at": "T+12m",
+        "from": "Controller",
+        "message": "Please ensure the KPI matches accrual reporting; we cannot publish invoice-date revenue as 'recognized'."
+      }
+    ],
+    "phases": [
+      "policy vs implementation reconciliation",
+      "backlog alignment",
+      "note writing"
+    ]
+  }
+}

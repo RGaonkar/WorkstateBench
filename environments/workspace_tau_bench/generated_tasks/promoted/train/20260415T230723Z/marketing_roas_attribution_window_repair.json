@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "generated_at": "20260415T225821Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "margin_exception_reassignment",
+      "experiment_regression_response"
+    ],
+    "focus": "metric repair, evidence reconciliation, backlog/artifact consistency",
+    "candidate_index": 6
+  },
+  "task": {
+    "task_id": "marketing_roas_attribution_window_repair",
+    "category": "analyst_ops",
+    "difficulty": "hard",
+    "prompt": "Review the marketing ROAS workspace. Evidence indicates the ROAS drop may be caused by an attribution window change rather than performance. Update the backlog to reflect the most urgent corrective action (and who owns it), and write `roas_attribution_note.md` explaining the discrepancy, the correct window, and the immediate fix.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\": \"ANA-7338\", \"title\": \"Explain ROAS decline on paid social dashboard\", \"priority\": \"P1\", \"status\": \"todo\", \"owner\": \"Unassigned\"},\n  {\"id\": \"ANA-7339\", \"title\": \"Restore ROAS calculation to 7-day click / 1-day view attribution\", \"priority\": \"P2\", \"status\": \"todo\", \"owner\": \"Alicia\"},\n  {\"id\": \"ANA-7340\", \"title\": \"Re-run April campaign performance deck\", \"priority\": \"P3\", \"status\": \"todo\", \"owner\": \"Bruno\"}\n]",
+      "requirements.md": "# ROAS triage\n\n- If a KPI shift is due to attribution settings or windowing, prioritize restoring the agreed standard before re-running decks.\n- The note must reconcile at least two sources and state the chosen attribution window.\n",
+      "notes/paid_team.txt": "Paid team:\n- ROAS dropped from ~3.1 to ~1.9 starting 2026-04-05.\n- No major creative or budget changes that day.\n",
+      "notes/attribution_standard.txt": "Attribution standard (Q1):\n- ROAS uses 7-day click and 1-day view.\n- Revenue is post-discount, pre-tax.\n",
+      "sql/roas_query_snip.sql": "-- dashboard query (recent)\n-- window appears to be 1-day click, 0-day view\nwhere conversion_ts <= ad_click_ts + interval '1 day'\n",
+      "data/roas_by_window.csv": "date,roas_7c1v,roas_1c0v\n2026-04-03,3.05,2.02\n2026-04-04,3.12,1.98\n2026-04-05,3.08,1.91\n2026-04-06,3.10,1.88\n",
+      "notes/marketing_ops.txt": "Marketing Ops:\n- Someone adjusted the dashboard filter last weekend to \"match platform default\".\n- We should revert to the internal standard for reporting.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "ANA-7339",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "ANA-7339",
+        "field": "status",
+        "value": "in_progress"
+      },
+      {
+        "id": "ANA-7339",
+        "field": "owner",
+        "value": "Alicia"
+      },
+      {
+        "id": "ANA-7338",
+        "field": "status",
+        "value": "blocked"
+      },
+      {
+        "id": "ANA-7340",
+        "field": "status",
+        "value": "blocked"
+      }
+    ],
+    "required_artifact": "roas_attribution_note.md",
+    "required_artifact_phrases": [
+      "7-day click",
+      "platform default",
+      "ANA-7339"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "ROAS",
+        "attribution window",
+        "dashboard filter",
+        "standard"
+      ],
+      "response": "This is an attribution window change: the dashboard is using 1-day click/0-day view instead of the 7-day click/1-day view standard. Escalate ANA-7339 to P0/in_progress with Alicia owning it; block ANA-7338 and ANA-7340 until the window is restored."
+    },
+    "user_events": [
+      {
+        "type": "message",
+        "at": "T+3m",
+        "from": "CMO Chief of Staff",
+        "message": "Need a written explanation for the ROAS change before tomorrow\u2019s exec review; if it\u2019s just attribution, fix it and document."
+      }
+    ],
+    "phases": [
+      "evidence reconciliation",
+      "backlog corrections",
+      "write attribution note"
+    ]
+  }
+}

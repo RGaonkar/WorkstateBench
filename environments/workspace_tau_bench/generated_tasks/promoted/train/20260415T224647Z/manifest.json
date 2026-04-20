@@ -1,0 +1,26 @@
+[
+  {
+    "source_path": "generated_tasks/staging/20260415T223436Z_gpt-5.2/api_key_rotation_bad_edit_recovery.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T224647Z/api_key_rotation_bad_edit_recovery.json",
+    "task_id": "api_key_rotation_bad_edit_recovery",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T223436Z_gpt-5.2/doc_review_policy_revert_with_delayed_coordination.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T224647Z/doc_review_policy_revert_with_delayed_coordination.json",
+    "task_id": "doc_review_policy_revert_with_delayed_coordination",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T223436Z_gpt-5.2/release_notes_coordination_delayed_consequence.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T224647Z/release_notes_coordination_delayed_consequence.json",
+    "task_id": "release_notes_coordination_delayed_consequence",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  }
+]

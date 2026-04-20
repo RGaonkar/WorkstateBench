@@ -1,0 +1,66 @@
+[
+  {
+    "source_path": "generated_tasks/staging/20260415T225811Z_gpt-5.2/delayed_consequence_dependency_reorder.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T230723Z/delayed_consequence_dependency_reorder.json",
+    "task_id": "delayed_consequence_dependency_reorder",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225811Z_gpt-5.2/incident_note_bad_edit_recovery.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T230723Z/incident_note_bad_edit_recovery.json",
+    "task_id": "incident_note_bad_edit_recovery",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225811Z_gpt-5.2/owner_conflict_triage_and_assignment.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T230723Z/owner_conflict_triage_and_assignment.json",
+    "task_id": "owner_conflict_triage_and_assignment",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225811Z_gpt-5.2/project_ops_delayed_coordination_multi_owner_handoff.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T230723Z/project_ops_delayed_coordination_multi_owner_handoff.json",
+    "task_id": "project_ops_delayed_coordination_multi_owner_handoff",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225821Z_gpt-5.2/marketing_roas_attribution_window_repair.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T230723Z/marketing_roas_attribution_window_repair.json",
+    "task_id": "marketing_roas_attribution_window_repair",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225821Z_gpt-5.2/revenue_recognition_kpi_backlog_consistency.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T230723Z/revenue_recognition_kpi_backlog_consistency.json",
+    "task_id": "revenue_recognition_kpi_backlog_consistency",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225821Z_gpt-5.2/support_sla_metric_denominator_fix.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T230723Z/support_sla_metric_denominator_fix.json",
+    "task_id": "support_sla_metric_denominator_fix",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225823Z_gpt-5.2/release_notes_multi_artifact_consistency.json",
+    "archived_path": "generated_tasks/promoted/train/20260415T230723Z/release_notes_multi_artifact_consistency.json",
+    "task_id": "release_notes_multi_artifact_consistency",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  }
+]

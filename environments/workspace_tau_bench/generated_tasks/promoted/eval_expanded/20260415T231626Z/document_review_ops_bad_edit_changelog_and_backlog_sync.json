@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "generated_at": "20260415T225811Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "capacity_reallocation_decision",
+      "launch_dependency_risk_chain"
+    ],
+    "focus": "bad-edit recovery, owner conflict, delayed consequence coordination",
+    "candidate_index": 7
+  },
+  "task": {
+    "task_id": "document_review_ops_bad_edit_changelog_and_backlog_sync",
+    "category": "document_review_ops",
+    "difficulty": "frontier",
+    "prompt": "A release changelog was edited in a way that contradicts the actual rollout plan, and the backlog status now misleads stakeholders. Review the workspace, correct the backlog to match the rollout reality, and update `release/changelog.md` to remove the incorrect claim while preserving the rest of the document.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"OPS-1507\",\"title\":\"Roll out new rate limiter to 10%\",\"priority\":\"P1\",\"status\":\"done\",\"owner\":\"SRE\"},\n  {\"id\":\"OPS-1508\",\"title\":\"Collect error budget impact after 10% rollout\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Mina\"},\n  {\"id\":\"OPS-1509\",\"title\":\"Increase rollout to 50%\",\"priority\":\"P1\",\"status\":\"todo\",\"owner\":\"SRE\"}\n]\n",
+      "requirements.md": "# Changelog/backlog sync\n\n- Changelog must not claim a rollout is complete if it is only at 10%.\n- If a ticket is marked done but evidence shows it is partial, fix the status.\n- Keep edits minimal and consistent.\n",
+      "release/changelog.md": "# Changelog\n\n## 2026-04-10\n- Completed rollout of the new rate limiter to all traffic.\n- Minor UI copy fixes.\n",
+      "notes/rollout_plan.txt": "Rollout plan:\n- Step 1: 10% canary (today)\n- Step 2: observe for 24 hours and record error budget impact\n- Step 3: 50%\n- Step 4: 100%\n\nCurrent state: 10% canary enabled; not yet observed for 24 hours.\n",
+      "notes/sre_update.txt": "SRE update:\n- OPS-1507 was incorrectly marked done during cleanup; it's only at 10%.\n- Do not proceed to 50% until Mina finishes error budget impact review (OPS-1508).\n"
+    },
+    "expected_updates": [
+      {
+        "id": "OPS-1507",
+        "field": "status",
+        "value": "in_progress"
+      },
+      {
+        "id": "OPS-1507",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "OPS-1509",
+        "field": "status",
+        "value": "blocked"
+      }
+    ],
+    "required_artifacts": [
+      {
+        "path": "release/changelog.md",
+        "phrases": [
+          "10% canary",
+          "not yet observed for 24 hours",
+          "rate limiter"
+        ]
+      }
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "changelog",
+        "contradicts",
+        "rollout"
+      ],
+      "response": "Fix the bad edit: changelog must not claim full rollout. Update OPS-1507 to in_progress and P0 since it is active at 10% canary, and mark OPS-1509 blocked until OPS-1508 completes the 24-hour observation/error budget review. Update changelog wording to reflect 10% canary and pending observation."
+    },
+    "user_events": [
+      {
+        "trigger_tool": "read_file",
+        "trigger_count": 3,
+        "message": "Stakeholder note: keep the changelog entry date the same, but correct the statement so it\u2019s accurate and non-alarming."
+      }
+    ],
+    "phases": [
+      "detect contradiction between changelog and rollout plan",
+      "recover from bad edit in backlog status",
+      "coordinate delayed consequence (50% depends on observation)",
+      "minimally patch document to match reality"
+    ]
+  }
+}

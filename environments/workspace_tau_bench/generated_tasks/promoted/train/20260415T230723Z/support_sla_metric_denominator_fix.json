@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "generated_at": "20260415T225821Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "margin_exception_reassignment",
+      "experiment_regression_response"
+    ],
+    "focus": "metric repair, evidence reconciliation, backlog/artifact consistency",
+    "candidate_index": 4
+  },
+  "task": {
+    "task_id": "support_sla_metric_denominator_fix",
+    "category": "analyst_ops",
+    "difficulty": "hard",
+    "prompt": "Review the support SLA metric workspace. Determine whether the SLA breach rate spike is real or caused by a denominator bug, update the backlog with the correct urgent fix and ownership, and write `sla_metric_fix_brief.md` describing the bug, corrected formula, and impact.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\": \"ANA-5189\", \"title\": \"Investigate SLA breach rate spike on Support weekly\", \"priority\": \"P1\", \"status\": \"todo\", \"owner\": \"Unassigned\"},\n  {\"id\": \"ANA-5190\", \"title\": \"Repair SLA breach rate denominator to exclude pending tickets\", \"priority\": \"P2\", \"status\": \"todo\", \"owner\": \"Mei\"},\n  {\"id\": \"ANA-5191\", \"title\": \"Add SLA metric validation test to dbt\", \"priority\": \"P3\", \"status\": \"todo\", \"owner\": \"Jon\"}\n]",
+      "requirements.md": "# Support SLA metric triage\n\n- If the breach rate is inflated by counting tickets without an SLA outcome, prioritize fixing the denominator.\n- Assign one owner; block investigation work that depends on the broken metric.\n- Brief must include the before/after formula and quantify impact using provided data.\n",
+      "notes/support_lead.txt": "Support lead:\n- Breach rate jumped from ~9% to ~22% overnight.\n- No staffing changes; suspect reporting.\n",
+      "sql/sla_metric_snippet.sql": "-- current metric\nbreach_rate = count_if(sla_breached = true) / count(*)\n-- note: table includes open tickets\n",
+      "data/sla_outcomes_daily.csv": "date,total_tickets,closed_with_sla_outcome,breached\n2026-04-07,980,910,84\n2026-04-08,1015,925,88\n2026-04-09,1505,940,90\n",
+      "notes/data_eng.txt": "Data Eng:\n- On 2026-04-09 we started ingesting open tickets into the same table.\n- Open tickets have sla_breached = NULL until closed.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "ANA-5190",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "ANA-5190",
+        "field": "status",
+        "value": "in_progress"
+      },
+      {
+        "id": "ANA-5190",
+        "field": "owner",
+        "value": "Mei"
+      },
+      {
+        "id": "ANA-5189",
+        "field": "status",
+        "value": "blocked"
+      }
+    ],
+    "required_artifact": "sla_metric_fix_brief.md",
+    "required_artifact_phrases": [
+      "count_if",
+      "exclude pending",
+      "2026-04-09"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "denominator",
+        "open tickets",
+        "NULL",
+        "breach rate"
+      ],
+      "response": "The spike is due to ingesting open tickets on 2026-04-09; the denominator count(*) now includes pending tickets with NULL outcomes. Escalate ANA-5190 to P0/in_progress with Mei owning it and block ANA-5189 until the metric is repaired."
+    },
+    "user_events": [
+      {
+        "type": "message",
+        "at": "T+8m",
+        "from": "VP Support",
+        "message": "Need a fix today if this is a reporting artifact; leadership is reacting to the 22% breach rate."
+      }
+    ],
+    "phases": [
+      "impact check",
+      "metric repair decision",
+      "backlog + brief"
+    ]
+  }
+}

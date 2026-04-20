@@ -1,0 +1,82 @@
+[
+  {
+    "source_path": "generated_tasks/staging/20260415T225811Z_gpt-5.2/document_review_ops_bad_edit_changelog_and_backlog_sync.json",
+    "archived_path": "generated_tasks/promoted/eval_expanded/20260415T231626Z/document_review_ops_bad_edit_changelog_and_backlog_sync.json",
+    "task_id": "document_review_ops_bad_edit_changelog_and_backlog_sync",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225811Z_gpt-5.2/document_review_owner_conflict_policy_update.json",
+    "archived_path": "generated_tasks/promoted/eval_expanded/20260415T231626Z/document_review_owner_conflict_policy_update.json",
+    "task_id": "document_review_owner_conflict_policy_update",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225821Z_gpt-5.2/activation_funnel_evidence_reconciliation.json",
+    "archived_path": "generated_tasks/promoted/eval_expanded/20260415T231626Z/activation_funnel_evidence_reconciliation.json",
+    "task_id": "activation_funnel_evidence_reconciliation",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225821Z_gpt-5.2/inventory_turnover_definition_alignment.json",
+    "archived_path": "generated_tasks/promoted/eval_expanded/20260415T231626Z/inventory_turnover_definition_alignment.json",
+    "task_id": "inventory_turnover_definition_alignment",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225821Z_gpt-5.2/returns_rate_metric_repair.json",
+    "archived_path": "generated_tasks/promoted/eval_expanded/20260415T231626Z/returns_rate_metric_repair.json",
+    "task_id": "returns_rate_metric_repair",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225823Z_gpt-5.2/analytics_dashboard_metric_definition_consistency.json",
+    "archived_path": "generated_tasks/promoted/eval_expanded/20260415T231626Z/analytics_dashboard_metric_definition_consistency.json",
+    "task_id": "analytics_dashboard_metric_definition_consistency",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225823Z_gpt-5.2/data_retention_doc_policy_correction_with_event_timing.json",
+    "archived_path": "generated_tasks/promoted/eval_expanded/20260415T231626Z/data_retention_doc_policy_correction_with_event_timing.json",
+    "task_id": "data_retention_doc_policy_correction_with_event_timing",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225823Z_gpt-5.2/incident_postmortem_policy_correction.json",
+    "archived_path": "generated_tasks/promoted/eval_expanded/20260415T231626Z/incident_postmortem_policy_correction.json",
+    "task_id": "incident_postmortem_policy_correction",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225823Z_gpt-5.2/pricing_memo_delayed_doc_coordination.json",
+    "archived_path": "generated_tasks/promoted/eval_expanded/20260415T231626Z/pricing_memo_delayed_doc_coordination.json",
+    "task_id": "pricing_memo_delayed_doc_coordination",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  },
+  {
+    "source_path": "generated_tasks/staging/20260415T225823Z_gpt-5.2/security_exception_request_policy_fix.json",
+    "archived_path": "generated_tasks/promoted/eval_expanded/20260415T231626Z/security_exception_request_policy_fix.json",
+    "task_id": "security_exception_request_policy_fix",
+    "requested_split": "train",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2"
+  }
+]

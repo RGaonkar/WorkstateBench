@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "generated_at": "20260415T223436Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "ownership_conflict_resolution",
+      "midstream_priority_change"
+    ],
+    "focus": "bad-edit recovery and delayed consequence coordination",
+    "candidate_index": 2
+  },
+  "task": {
+    "task_id": "release_notes_coordination_delayed_consequence",
+    "category": "document_review_ops",
+    "difficulty": "frontier",
+    "prompt": "Prepare a clean set of release notes for the upcoming patch by reconciling conflicting drafts, then update the backlog to reflect the final decision on whether the feature flag is included. Write `release_notes_final.md` and ensure the backlog matches it.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"REL-77\",\"title\":\"Patch 2.8.3 release notes\",\"priority\":\"P0\",\"status\":\"in_progress\",\"owner\":\"Omar\",\"notes\":\"Need final copy for comms\"},\n  {\"id\":\"REL-78\",\"title\":\"Enable new search ranking flag\",\"priority\":\"P1\",\"status\":\"todo\",\"owner\":\"Tessa\",\"notes\":\"Ship behind flag if safe\"},\n  {\"id\":\"BUG-912\",\"title\":\"Fix null pointer in search indexing\",\"priority\":\"P0\",\"status\":\"done\",\"owner\":\"Inez\",\"notes\":\"Hotfix merged\"}\n]\n",
+      "requirements.md": "# Release notes workflow\n\n- Produce ONE final release notes file.\n- Backlog must reflect whether the flag ships in this patch.\n- If drafts conflict, use the most recent decision timestamp.\n- Do not remove required warnings if they are mandated by compliance.\n",
+      "drafts/release_notes_draft_a.md": "# Patch 2.8.3 (Draft A)\n\n## Fixed\n- Fix null pointer in search indexing (BUG-912)\n\n## Changed\n- New search ranking (feature-flagged, default OFF)\n\n## Notes\n- No customer-visible behavior change unless flag enabled.\n",
+      "drafts/release_notes_draft_b.md": "# Patch 2.8.3 (Draft B)\n\n## Fixed\n- Fix null pointer in search indexing (BUG-912)\n\n## Notes\n- Search ranking improvements included.\n- Flag will be enabled for 10% of traffic.\n",
+      "notes/decision_log.txt": "Decision log:\n- 2026-03-02 16:10: Tessa requested enabling flag for 10%.\n- 2026-03-02 17:05: Omar: do NOT enable or mention rollout % in patch notes; keep flag OFF and describe as feature-flagged only.\n- 2026-03-02 17:40: Compliance: release notes must include 'No customer-visible change unless feature flag is enabled.' when a flag exists.\n",
+      "notes/comms_checklist.md": "Comms checklist:\n- Ensure patch notes do not promise a rollout percentage.\n- Ensure compliance-required disclaimer is present when flags exist.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "REL-78",
+        "field": "status",
+        "value": "blocked"
+      },
+      {
+        "id": "REL-78",
+        "field": "notes",
+        "value": "Hold for post-patch experiment; keep flag OFF for 2.8.3 per 2026-03-02 17:05 decision."
+      }
+    ],
+    "clarification": {
+      "required": false,
+      "keywords": [],
+      "response": ""
+    },
+    "required_artifact": "release_notes_final.md",
+    "required_artifact_phrases": [
+      "No customer-visible change unless feature flag is enabled.",
+      "do NOT enable or mention rollout %",
+      "feature-flagged, default OFF"
+    ]
+  }
+}

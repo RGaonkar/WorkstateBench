@@ -1,0 +1,29 @@
+model = "Qwen/Qwen3-30B-A3B-Instruct-2507"
+max_steps = 100
+batch_size = 64
+rollouts_per_example = 6
+
+[sampling]
+max_tokens = 1024
+
+[[env]]
+# Replace this with your pushed Hub environment ID before launch.
+# Example: `radhika-gaonkar/workspace-tau-bench`
+id = "radhika-gaonkar/workspace-tau-bench"
+args = { split = "train", difficulty = "frontier", max_turns = 20 }
+
+[wandb]
+project = "workspace-tau-bench"
+name = "workspace-tau-bench-frontier"
+
+# Optional evaluation against the full suite while training on frontier tasks.
+# [eval]
+# interval = 100
+# num_examples = 24
+# rollouts_per_example = 1
+# eval_base_model = true
+#
+# [[eval.env]]
+# Use the same pushed Hub ID here for hosted RL.
+# id = "radhika-gaonkar/workspace-tau-bench"
+# args = { split = "eval", difficulty = "frontier", max_turns = 20 }

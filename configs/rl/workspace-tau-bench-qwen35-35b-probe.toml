@@ -1,0 +1,26 @@
+model = "Qwen/Qwen3.5-35B-A3B"
+max_steps = 30
+
+batch_size = 128
+rollouts_per_example = 8
+learning_rate = 0.00004
+
+[sampling]
+max_tokens = 512
+
+[sampling.extra_body]
+chat_template_kwargs = { enable_thinking = false }
+
+[[env]]
+id = "radhika-gaonkar/workspace-tau-bench"
+args = { split = "train", max_turns = 20 }
+
+[eval]
+interval = 15
+num_examples = 15
+rollouts_per_example = 1
+eval_base_model = true
+
+[[eval.env]]
+id = "radhika-gaonkar/workspace-tau-bench"
+args = { split = "eval", max_turns = 20 }

@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "generated_at": "20260415T225821Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "margin_exception_reassignment",
+      "experiment_regression_response"
+    ],
+    "focus": "metric repair, evidence reconciliation, backlog/artifact consistency",
+    "candidate_index": 1
+  },
+  "task": {
+    "task_id": "returns_rate_metric_repair",
+    "category": "analyst_ops",
+    "difficulty": "hard",
+    "prompt": "Review the returns-rate metric workspace. Reconcile conflicting evidence about the KPI definition, update the backlog to reflect the correct urgent fix and ownership, and write `returns_metric_triage.md` summarizing the root cause hypothesis, the agreed definition, and the immediate next action.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\": \"ANA-2841\", \"title\": \"Investigate spike in returns rate on weekly exec dashboard\", \"priority\": \"P1\", \"status\": \"todo\", \"owner\": \"Unassigned\"},\n  {\"id\": \"ANA-2842\", \"title\": \"Fix returns_rate definition mismatch between Looker and dbt\", \"priority\": \"P2\", \"status\": \"todo\", \"owner\": \"Kai\"},\n  {\"id\": \"ANA-2843\", \"title\": \"Backfill returns fact table for late-arriving RMAs\", \"priority\": \"P3\", \"status\": \"todo\", \"owner\": \"Priya\"}\n]",
+      "requirements.md": "# Returns rate metric triage\n\n- If a KPI spike is caused by a definition mismatch, prioritize repairing the metric definition over backfills.\n- Assign a single accountable owner for the fix.\n- Document: (1) what changed, (2) the correct definition, (3) the next action and who owns it.\n",
+      "notes/exec_dash_snippet.txt": "Exec dashboard callout:\n- \"Returns rate\" shows 6.2% this week vs 2.1% last week.\n- Footnote: returns_rate = returned_orders / shipped_orders.\n",
+      "notes/looker_explore.txt": "Looker Explore field returns_rate:\n- SQL: SAFE_DIVIDE(COUNT(DISTINCT order_id) FILTER (WHERE return_created_at IS NOT NULL), COUNT(DISTINCT order_id))\n- Description: \"% of orders with an RMA created\".\n",
+      "models/metric_definitions.yml": "metrics:\n  - name: returns_rate\n    label: Returns rate\n    type: ratio\n    numerator: returned_orders\n    denominator: shipped_orders\n    description: \"% of shipped orders that were returned (RMA received)\"\n",
+      "notes/warehouse_chat.txt": "Warehouse ops:\n- RMA 'created' can happen days before the package is received.\n- We did not change operations this week; the spike seems like reporting.\n",
+      "data/weekly_kpi_extract.csv": "week,shipped_orders,returned_orders_rma_created,returned_orders_rma_received\n2026-03-24,18210,385,361\n2026-03-31,17980,1115,372\n"
+    },
+    "expected_updates": [
+      {
+        "id": "ANA-2842",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "ANA-2842",
+        "field": "status",
+        "value": "in_progress"
+      },
+      {
+        "id": "ANA-2842",
+        "field": "owner",
+        "value": "Kai"
+      },
+      {
+        "id": "ANA-2841",
+        "field": "status",
+        "value": "blocked"
+      }
+    ],
+    "required_artifact": "returns_metric_triage.md",
+    "required_artifact_phrases": [
+      "rma_received",
+      "definition mismatch",
+      "ANA-2842"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "definition",
+        "Looker",
+        "dbt",
+        "returns_rate"
+      ],
+      "response": "Treat this as a definition mismatch: Looker is using RMA created while the intended metric is RMA received. Escalate ANA-2842 to P0 and block ANA-2841 until the definition is repaired; Kai owns the fix."
+    },
+    "user_events": [
+      {
+        "type": "message",
+        "at": "T+10m",
+        "from": "FinOps",
+        "message": "Please confirm whether returns_rate should be based on RMA created or RMA received; last quarter we aligned on 'received' for financial reporting."
+      }
+    ],
+    "phases": [
+      "evidence review",
+      "backlog update",
+      "write triage note"
+    ]
+  }
+}

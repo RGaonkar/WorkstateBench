@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "generated_at": "20260415T225811Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "capacity_reallocation_decision",
+      "launch_dependency_risk_chain"
+    ],
+    "focus": "bad-edit recovery, owner conflict, delayed consequence coordination",
+    "candidate_index": 6
+  },
+  "task": {
+    "task_id": "project_ops_delayed_coordination_multi_owner_handoff",
+    "category": "project_ops",
+    "difficulty": "frontier",
+    "prompt": "You are preparing a cross-team handoff where work spans multiple owners and has a delayed consequence if done out of order. Review the workspace, update the backlog so the blocking relationships are reflected via status/priority/owner, and write `cross_team_handoff.md` with: (1) the order of operations, (2) who owns each step, and (3) what breaks if the order is violated.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"OPS-1280\",\"title\":\"Rotate webhook signing secret\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Backend\"},\n  {\"id\":\"OPS-1281\",\"title\":\"Update partner docs with new webhook secret rollout steps\",\"priority\":\"P3\",\"status\":\"todo\",\"owner\":\"Docs\"},\n  {\"id\":\"OPS-1282\",\"title\":\"Add alert for webhook signature verification failures\",\"priority\":\"P2\",\"status\":\"in_progress\",\"owner\":\"SRE\"}\n]\n",
+      "requirements.md": "# Cross-team handoff\n\n- Secret rotation must be owned by Security Engineering.\n- Docs updates must be blocked until the rotation plan (including dual-signing window) is finalized.\n- Alerts should be P0 during the rotation to catch failures.\n- Write a handoff note that states the consequence of doing docs first.\n",
+      "notes/security_eng.txt": "Security Eng:\n- We will own the webhook signing secret rotation.\n- Plan: dual-sign for 48 hours, then cut over and revoke old secret.\n",
+      "notes/partner_manager.txt": "Partner manager:\n- If docs go out before dual-signing is enabled, partners may rotate early and we will see signature failures.\n- We need the alert in place before the cutover.\n",
+      "notes/sre.txt": "SRE:\n- Alert is being built but should be treated as critical during rotation.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "OPS-1280",
+        "field": "owner",
+        "value": "SecurityEng"
+      },
+      {
+        "id": "OPS-1282",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "OPS-1281",
+        "field": "status",
+        "value": "blocked"
+      }
+    ],
+    "required_artifact": "cross_team_handoff.md",
+    "required_artifact_phrases": [
+      "dual-sign for 48 hours",
+      "partners may rotate early",
+      "signature failures"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "handoff",
+        "order",
+        "docs"
+      ],
+      "response": "Resolve ownership and ordering: assign OPS-1280 to SecurityEng; docs (OPS-1281) must be blocked until the dual-signing rotation plan is finalized; elevate OPS-1282 to P0 so alerting is ready before cutover. In the handoff note, explicitly warn that publishing docs first can cause partners to rotate early and trigger signature failures."
+    },
+    "user_events": [
+      {
+        "trigger_tool": "read_file",
+        "trigger_count": 3,
+        "message": "Timing update: SecurityEng wants to start dual-signing tonight; ensure the handoff note makes the alert a prerequisite for cutover."
+      },
+      {
+        "trigger_tool": "write_file",
+        "trigger_count": 1,
+        "message": "Docs team asks for a single sentence they can paste into their checklist about when to publish the updated steps."
+      }
+    ],
+    "phases": [
+      "resolve ownership to avoid cross-team conflict",
+      "coordinate delayed consequences of premature docs",
+      "prioritize monitoring as prerequisite",
+      "produce a handoff doc usable by multiple teams"
+    ]
+  }
+}

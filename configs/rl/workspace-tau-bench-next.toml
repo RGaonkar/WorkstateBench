@@ -1,0 +1,23 @@
+model = "Qwen/Qwen3-4B-Instruct-2507"
+max_steps = 80
+batch_size = 64
+rollouts_per_example = 4
+
+[sampling]
+max_tokens = 512
+
+[[env]]
+# Push the latest local environment before launch so hosted RL picks up the
+# updated reward shaping.
+id = "radhika-gaonkar/workspace-tau-bench"
+args = { split = "train", max_turns = 20 }
+
+[eval]
+interval = 40
+num_examples = 15
+rollouts_per_example = 1
+eval_base_model = true
+
+[[eval.env]]
+id = "radhika-gaonkar/workspace-tau-bench"
+args = { split = "eval", max_turns = 20 }

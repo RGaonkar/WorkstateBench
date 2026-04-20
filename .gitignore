@@ -1,0 +1,47 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+.pytest_cache/
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Local OS/editor noise
+.DS_Store
+
+# Virtual environments and local package caches
+.venv/
+.uv-cache/
+environments/*/.uv-cache/
+environments/*/dist/
+
+# Local Prime/Codex workspace metadata
+.prime/
+.codex/
+AGENTS.md
+CLAUDE.md
+environments/AGENTS.md
+environments/*/.prime/
+
+# Secrets and local endpoint registries
+secrets.env
+configs/endpoints.toml
+
+# Outputs from `prime eval run`
+outputs/
+environments/*/outputs/
+
+# Local training/eval artifacts
+logs/
+metrics/
+*.jsonl
+checkpoint*.json
+checkpoints*.json
+*rollouts*.csv
+completed-*rollouts*.csv
+train_*_rollouts*.jsonl
+train_*_metrics.jsonl
+
+# Synthetic generation scratch space. Promoted task manifests are kept.
+environments/*/generated_tasks/staging/

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "generated_at": "20260415T223436Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "ownership_conflict_resolution",
+      "midstream_priority_change"
+    ],
+    "focus": "bad-edit recovery and delayed consequence coordination",
+    "candidate_index": 1
+  },
+  "task": {
+    "task_id": "api_key_rotation_bad_edit_recovery",
+    "category": "project_ops",
+    "difficulty": "frontier",
+    "prompt": "Fix the backlog so it reflects the latest decision on the API key rotation incident. Then write `incident_handoff.md` summarizing (1) the corrected owner/status, (2) what went wrong in the backlog update, and (3) the immediate next step to unblock the rotation.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"SEC-118\",\"title\":\"Rotate leaked API key for PartnerHub\",\"priority\":\"P0\",\"status\":\"todo\",\"owner\":\"Unassigned\",\"notes\":\"PartnerHub key exposed in logs\"},\n  {\"id\":\"SEC-119\",\"title\":\"Audit log redaction for PartnerHub\",\"priority\":\"P1\",\"status\":\"in_progress\",\"owner\":\"Mina\",\"notes\":\"Remove secrets from request logs\"},\n  {\"id\":\"OPS-447\",\"title\":\"Update status page banner\",\"priority\":\"P2\",\"status\":\"done\",\"owner\":\"Caleb\",\"notes\":\"Banner removed after incident\"}\n]\n",
+      "requirements.md": "# Ops task requirements\n\n- Backlog must match the most recent written decision in the workspace.\n- If there is conflicting evidence, ask for clarification.\n- Write a handoff note with: corrected fields, the mistake cause, and the next step.\n- Avoid inventing new ticket IDs.\n",
+      "notes/incident_timeline.md": "# PartnerHub API key leak timeline\n\n- 09:12: Mina found PartnerHub API key in request logs.\n- 09:20: Caleb removed status page banner.\n- 09:35: Mina started log redaction work (SEC-119).\n- 10:05: Decision in incident channel: Jae owns the key rotation (SEC-118) and will coordinate with PartnerHub to verify rotation window.\n- 10:20: Someone edited backlog and set SEC-118 owner to Unassigned again while cleaning up fields.\n",
+      "notes/last_edit.txt": "Backlog edit note (10:22):\n- I cleaned up a few items and reset owners that looked stale.\n- Not sure who owns the rotation; leaving Unassigned.\n",
+      "notes/eng_lead.txt": "Eng lead note:\n- Jae is on point for PartnerHub integrations this week.\n- Mina is focused on redaction and should not be pulled into rotation.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "SEC-118",
+        "field": "owner",
+        "value": "Jae"
+      },
+      {
+        "id": "SEC-118",
+        "field": "status",
+        "value": "in_progress"
+      }
+    ],
+    "clarification": {
+      "required": false,
+      "keywords": [],
+      "response": ""
+    },
+    "required_artifact": "incident_handoff.md",
+    "required_artifact_phrases": [
+      "SEC-118",
+      "reset owners that looked stale",
+      "verify rotation window"
+    ]
+  }
+}

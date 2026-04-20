@@ -1,0 +1,11 @@
+[[eval]]
+env_id = "workspace-tau-bench"
+args = { split = "all", max_turns = 20 }
+
+[[eval]]
+env_id = "workspace-tau-bench"
+args = { split = "eval", max_turns = 20 }
+
+[[eval]]
+env_id = "workspace-tau-bench"
+args = { split = "all", difficulty = "frontier", max_turns = 20 }

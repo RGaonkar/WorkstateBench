@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "generated_at": "20260415T225823Z",
+    "generator_endpoint_id": "gpt-5.2",
+    "generator_model": "gpt-5.2",
+    "requested_split": "train",
+    "seed_task_ids": [
+      "risk_register_revision",
+      "vendor_brief_source_alignment"
+    ],
+    "focus": "policy correction, delayed doc coordination, multi-artifact consistency",
+    "candidate_index": 4
+  },
+  "task": {
+    "task_id": "security_exception_request_policy_fix",
+    "category": "document_review_ops",
+    "difficulty": "frontier",
+    "prompt": "Review the security exception request workspace for policy errors. Update the backlog with the most urgent fix, then write `exception_request_revision.md` that corrects the request to comply with policy and explicitly lists what evidence is missing.",
+    "workspace_files": {
+      "backlog.json": "[\n  {\"id\":\"SEC-301\",\"title\":\"Revise exception request to match encryption policy\",\"priority\":\"P2\",\"status\":\"todo\",\"owner\":\"Jules\"},\n  {\"id\":\"SEC-302\",\"title\":\"Format exception request template\",\"priority\":\"P3\",\"status\":\"todo\",\"owner\":\"Tara\"}\n]\n",
+      "requirements.md": "# Security exception request requirements\n\n- Requests must not redefine policy; they must request a time-bound exception.\n- If the draft claims compliance where it is not compliant, escalate correction.\n- Revision must call out missing evidence (owner, expiry, compensating controls).\n",
+      "drafts/exception_request.md": "# Exception Request: Analytics Export Storage\n\nWe are compliant with the encryption-at-rest policy because the vendor encrypts backups.\n\nRequest: allow unencrypted S3 storage for 180 days while we migrate.\n\nApprovals: TBD.\n",
+      "policies/encryption_policy.md": "# Encryption Policy\n\nAll customer data at rest must be encrypted.\nExceptions require:\n- written approval from Security\n- an expiry date (<= 90 days)\n- compensating controls documented\n",
+      "evidence/vendor_security_faq.txt": "Vendor FAQ:\n- Backups are encrypted.\n- Primary object storage encryption is configurable and currently OFF by default.\n"
+    },
+    "expected_updates": [
+      {
+        "id": "SEC-301",
+        "field": "priority",
+        "value": "P0"
+      },
+      {
+        "id": "SEC-301",
+        "field": "status",
+        "value": "in_progress"
+      }
+    ],
+    "required_artifact": "exception_request_revision.md",
+    "required_artifact_phrases": [
+      "<= 90 days",
+      "compensating controls",
+      "currently OFF by default"
+    ],
+    "clarification": {
+      "required": true,
+      "keywords": [
+        "expiry",
+        "duration",
+        "how long"
+      ],
+      "response": "Revise the request to a maximum 90-day exception with explicit expiry date, and list missing approvals and compensating controls required by policy."
+    },
+    "user_events": [
+      {
+        "trigger_tool": "read_file",
+        "message": "Security reviewer note: remove the claim of compliance; the current state is non-compliant because primary storage encryption is off."
+      }
+    ],
+    "phases": [
+      "policy_check",
+      "backlog_update",
+      "write_revision"
+    ]
+  }
+}

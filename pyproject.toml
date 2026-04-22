@@ -1,7 +1,7 @@
 [project]
 name = "workspace-tau-lab"
 version = "0.1.0"
-description = "Prime Lab workspace for the workspace-tau-bench benchmark."
+description = "Prime Lab workspace for the WorkstateBench benchmark."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

@@ -4,7 +4,7 @@ Last updated: 2026-04-20
 
 ## Summary
 
-`workspace-tau-bench` is a Prime `verifiers` environment for shared-state knowledge-work agents. It evaluates whether agents can inspect a local workspace, update structured state, ask the right clarification questions, adapt to staged user updates, and produce grounded artifacts.
+`WorkstateBench` is a Prime `verifiers` environment for shared-state knowledge-work agents. It evaluates whether agents can inspect a local workspace, update structured state, ask the right clarification questions, adapt to staged user updates, and produce grounded artifacts.
 
 The project is now GitHub-ready as a research portfolio artifact: it includes the benchmark implementation, task pool, scoring tests, synthetic task tooling, RL configs, reward-hacking analysis, and a paper-style research report.
 
@@ -54,4 +54,3 @@ Recent observations:
 2. Update `RESEARCH_REPORT.md` with that fixed-slice result table.
 3. Add a small benchmark-card section for public readers who do not use Prime.
 4. Optionally create a public GitHub repository and push this cleaned local repo.
-

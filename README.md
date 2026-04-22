@@ -1,6 +1,6 @@
-# workspace-tau-bench
+# WorkstateBench
 
-`workspace-tau-bench` is a benchmark and Prime Lab workspace for evaluating agents on shared-state knowledge work. It targets the space between short deterministic task boxes and fully open-ended professional-work simulations: agents must inspect local files, update structured workspace state, ask for clarification when appropriate, adapt to user-side changes, and write grounded deliverables.
+`WorkstateBench` is a benchmark and Prime Lab workspace for evaluating agents on shared-state knowledge work. It targets the space between short deterministic task boxes and fully open-ended professional-work simulations: agents must inspect local files, update structured workspace state, ask for clarification when appropriate, adapt to user-side changes, and write grounded deliverables.
 
 The project was built as a research environment for agent evaluation and training-readiness experiments.
 
@@ -101,4 +101,3 @@ The smoke config is intentionally tiny. It validates that Prime RL can create a 
 ## Notes For Public Sharing
 
 This repository intentionally ignores local outputs, raw rollouts, logs, caches, endpoint registries, and secret files. The committed source should focus on the environment, configs, tests, scripts, and research documentation.
-

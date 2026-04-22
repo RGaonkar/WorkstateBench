@@ -1,4 +1,4 @@
-# workspace-tau-bench
+# WorkstateBench
 
 ### Overview
 - **Environment ID**: `workspace-tau-bench`
